@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification software, please cite it using the metadata below."
+title: "Fejes Toth's Sausage Conjecture in Dimension 34 and Higher"
+type: software
+authors:
+  - name: tomato414941
+repository-code: "https://github.com/truth-mines/fejes-toth-sausage-conjecture"
+license: MIT
+keywords:
+  - sausage conjecture
+  - Fejes Toth
+  - finite sphere packings
+  - discrete geometry
+  - convex geometry
+  - Voronoi cells
+  - Rogers dissection
+  - interval arithmetic
+  - Arb
+  - mpmath

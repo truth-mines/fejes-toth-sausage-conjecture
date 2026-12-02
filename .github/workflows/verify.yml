@@ -1,0 +1,44 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned dependencies
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Verify verifier checksum
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+
+      - name: Certify Betke-Henk baseline in dimension 42
+        run: |
+          set -euo pipefail
+          python3 -I verify.py --baseline
+
+      - name: Certify dimensions 34 through 41
+        run: |
+          set -euo pipefail
+          python3 -I verify.py
+
+      - name: Run unit, independent mpmath.iv replay, and tamper-resistance tests
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_verify.py
